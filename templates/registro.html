@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Supermercado - Registro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .card {
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            background: #fff;
+            overflow: hidden;
+            animation: fadeIn 1s ease-in-out;
+        }
+        .card-header {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            color: white;
+            font-size: 24px;
+            text-align: center;
+            font-weight: bold;
+            padding: 20px;
+        }
+        .form-control {
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            transition: all 0.3s ease-in-out;
+        }
+        .form-control:focus {
+            border-color: #6a11cb;
+            box-shadow: 0 0 8px rgba(106, 17, 203, 0.5);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #2575fc, #6a11cb);
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(106, 17, 203, 0.4);
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            transform: scale(1.05);
+        }
+        .btn-secondary {
+            background: linear-gradient(135deg, #43cea2, #185a9d);
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(24, 90, 157, 0.4);
+        }
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #185a9d, #43cea2);
+            transform: scale(1.05);
+        }
+        hr {
+            margin: 1.5rem 0;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="card p-4" style="width: 420px;">
+        <div class="card-header">✨ Crear una cuenta</div>
+        <form method="POST" action="/registro">
+            <div class="mb-3 mt-3">
+                <label for="nombre" class="form-label">👤 Nombre completo</label>
+                <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Tu nombre" required>
+            </div>
+            <div class="mb-3">
+                <label for="correo" class="form-label">📧 Correo electrónico</label>
+                <input type="email" class="form-control" id="correo" name="correo" placeholder="ejemplo@correo.com" required>
+            </div>
+            <div class="mb-3">
+                <label for="contraseña" class="form-label">🔑 Contraseña</label>
+                <input type="password" class="form-control" id="contraseña" name="contraseña" placeholder="********" required>
+            </div>
+            <div class="mb-3">
+                <label for="confirmar" class="form-label">✅ Confirmar contraseña</label>
+                <input type="password" class="form-control" id="confirmar" name="confirmar" placeholder="********" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Crear cuenta</button>
+        </form>
+        <hr>
+        <div class="text-center">
+            <p>¿Ya tienes una cuenta?</p>
+            <a href="/" class="btn btn-secondary w-100">Iniciar Sesión</a>
+        </div>
+    </div>
+</body>
+</html>
